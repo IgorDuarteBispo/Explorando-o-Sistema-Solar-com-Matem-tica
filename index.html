@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorando o Sistema Solar com Matemática</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Tela Inicial -->
+    <div id="telaInicial" class="tela">
+        <div class="container">
+            <div class="header-space">
+                <h1 class="titulo-principal">🚀 Explorando o Sistema Solar com Matemática</h1>
+                <p class="subtitulo">Uma aventura matemática pelo cosmos!</p>
+            </div>
+            
+            <div class="instrucoes-card card">
+                <div class="card__body">
+                    <h3>Como Jogar:</h3>
+                    <ul class="lista-instrucoes">
+                        <li>📱 Use seu celular para navegar pela aplicação</li>
+                        <li>🎭 Escolha seu papel: Astronauta, Engenheiro ou Cientista</li>
+                        <li>🪐 Explore planetas e resolva desafios matemáticos</li>
+                        <li>🧮 Use a calculadora integrada para seus cálculos</li>
+                        <li>⭐ Ganhe pontos e conquistas!</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <button class="btn btn--primary btn--lg btn--full-width" onclick="iniciarExploracao()">
+                🚀 Iniciar Exploração
+            </button>
+        </div>
+    </div>
+
+    <!-- Tela de Seleção de Papel -->
+    <div id="telaRoles" class="tela hidden">
+        <div class="container">
+            <h2>Escolha Sua Profissão Espacial</h2>
+            <div class="roles-grid">
+                <div class="role-card card" onclick="selecionarRole('astronauta')">
+                    <div class="card__body">
+                        <div class="role-icon">🚀</div>
+                        <h3>Astronauta</h3>
+                        <p>Você é um corajoso astronauta explorando o sistema solar! Precisa calcular trajetórias e tempos de viagem.</p>
+                        <div class="role-foco">Foco: Velocidade, tempo e distância</div>
+                    </div>
+                </div>
+                
+                <div class="role-card card" onclick="selecionarRole('engenheiro')">
+                    <div class="card__body">
+                        <div class="role-icon">⚙️</div>
+                        <h3>Engenheiro Espacial</h3>
+                        <p>Como engenheiro, você projeta as naves e calcula combustível necessário para as missões.</p>
+                        <div class="role-foco">Foco: Proporções e escalas</div>
+                    </div>
+                </div>
+                
+                <div class="role-card card" onclick="selecionarRole('cientista')">
+                    <div class="card__body">
+                        <div class="role-icon">🔬</div>
+                        <h3>Cientista Planetário</h3>
+                        <p>Você estuda as características dos planetas e suas órbitas usando matemática avançada.</p>
+                        <div class="role-foco">Foco: Notação científica e análises</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela Principal do Jogo -->
+    <div id="telaPrincipal" class="tela hidden">
+        <div class="container">
+            <!-- Header com informações do jogador -->
+            <div class="player-info card">
+                <div class="card__body">
+                    <div class="player-stats">
+                        <div class="stat">
+                            <span class="stat-icon" id="playerIcon">🚀</span>
+                            <span id="playerRole">Astronauta</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Pontos:</span>
+                            <span id="pontuacao">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Nível:</span>
+                            <span id="nivelAtual">1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sistema Solar -->
+            <div class="sistema-solar card">
+                <div class="card__body">
+                    <h3>Sistema Solar</h3>
+                    <div class="planetas-container">
+                        <div class="planeta" data-planeta="mercurio" onclick="selecionarPlaneta('mercurio')">
+                            <div class="planeta-visual mercurio"></div>
+                            <div class="planeta-nome">Mercúrio</div>
+                        </div>
+                        <div class="planeta" data-planeta="venus" onclick="selecionarPlaneta('venus')">
+                            <div class="planeta-visual venus"></div>
+                            <div class="planeta-nome">Vênus</div>
+                        </div>
+                        <div class="planeta" data-planeta="terra" onclick="selecionarPlaneta('terra')">
+                            <div class="planeta-visual terra"></div>
+                            <div class="planeta-nome">Terra</div>
+                        </div>
+                        <div class="planeta" data-planeta="marte" onclick="selecionarPlaneta('marte')">
+                            <div class="planeta-visual marte"></div>
+                            <div class="planeta-nome">Marte</div>
+                        </div>
+                        <div class="planeta" data-planeta="jupiter" onclick="selecionarPlaneta('jupiter')">
+                            <div class="planeta-visual jupiter"></div>
+                            <div class="planeta-nome">Júpiter</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Área de Desafio -->
+            <div id="areaDesafio" class="desafio-container card hidden">
+                <div class="card__body">
+                    <h3 id="desafioTitulo">Desafio Matemático</h3>
+                    <div class="planeta-info">
+                        <h4 id="planetaSelecionado">Planeta</h4>
+                        <div class="planeta-dados">
+                            <div class="dado">
+                                <span class="dado-label">Distância do Sol:</span>
+                                <span id="planetaDistancia">-</span>
+                            </div>
+                            <div class="dado">
+                                <span class="dado-label">Diâmetro:</span>
+                                <span id="planetaDiametro">-</span>
+                            </div>
+                            <div class="dado">
+                                <span class="dado-label">Período Orbital:</span>
+                                <span id="planetaPeriodo">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="desafio-texto" id="desafioTexto">
+                        Selecione um planeta para começar!
+                    </div>
+                    <div class="resposta-area">
+                        <input type="number" class="form-control" id="respostaInput" placeholder="Digite sua resposta">
+                        <button class="btn btn--primary" onclick="verificarResposta()">Verificar Resposta</button>
+                    </div>
+                    <div id="feedback" class="feedback hidden"></div>
+                </div>
+            </div>
+
+            <!-- Calculadora -->
+            <div class="calculadora-container card">
+                <div class="card__body">
+                    <h4>Calculadora Espacial</h4>
+                    <div class="calculadora">
+                        <div class="calc-display">
+                            <input type="text" id="calcDisplay" readonly>
+                        </div>
+                        <div class="calc-buttons">
+                            <button class="calc-btn calc-btn--clear" onclick="limparCalc()">C</button>
+                            <button class="calc-btn calc-btn--operation" onclick="adicionarCalc('/')">/</button>
+                            <button class="calc-btn calc-btn--operation" onclick="adicionarCalc('*')">×</button>
+                            <button class="calc-btn calc-btn--operation" onclick="deletarUltimo()">⌫</button>
+                            
+                            <button class="calc-btn" onclick="adicionarCalc('7')">7</button>
+                            <button class="calc-btn" onclick="adicionarCalc('8')">8</button>
+                            <button class="calc-btn" onclick="adicionarCalc('9')">9</button>
+                            <button class="calc-btn calc-btn--operation" onclick="adicionarCalc('-')">-</button>
+                            
+                            <button class="calc-btn" onclick="adicionarCalc('4')">4</button>
+                            <button class="calc-btn" onclick="adicionarCalc('5')">5</button>
+                            <button class="calc-btn" onclick="adicionarCalc('6')">6</button>
+                            <button class="calc-btn calc-btn--operation" onclick="adicionarCalc('+')">+</button>
+                            
+                            <button class="calc-btn" onclick="adicionarCalc('1')">1</button>
+                            <button class="calc-btn" onclick="adicionarCalc('2')">2</button>
+                            <button class="calc-btn" onclick="adicionarCalc('3')">3</button>
+                            <button class="calc-btn calc-btn--equals" onclick="calcular()" rowspan="2">=</button>
+                            
+                            <button class="calc-btn calc-btn--zero" onclick="adicionarCalc('0')">0</button>
+                            <button class="calc-btn" onclick="adicionarCalc('.')">.</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Conquista -->
+    <div id="modalConquista" class="modal hidden">
+        <div class="modal-content">
+            <h3>🎉 Parabéns!</h3>
+            <p id="conquistaTexto"></p>
+            <button class="btn btn--primary" onclick="fecharModal()">Continuar</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
